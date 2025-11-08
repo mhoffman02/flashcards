@@ -1,0 +1,669 @@
+/* Import local Pico CSS */
+@import url('pico.css');
+
+/* Spanish Flashcard MVP - Custom Styles */
+/* Enhanced with dual-layer opacity-based crossfade animation */
+
+/* Nord Color Scheme Variables */
+:root {
+    /* Nord Light Theme */
+    --nord-0: #ECEFF4;
+    --nord-1: #D8DEE9;
+    --nord-2: #E5E9F0;
+    --nord-3: #E0E6EE;
+    --nord-4: #2E3440;
+    --nord-5: #3B4252;
+    --nord-6: #434C5E;
+    --nord-7: #4C566A;
+    --nord-8: #8FBCBB;
+    --nord-9: #88C0D0;
+    --nord-10: #81A1C1;
+    --nord-11: #5E81AC;
+    --nord-12: #BF616A;
+    --nord-13: #D08770;
+    --nord-14: #EBCB8B;
+    --nord-15: #A3BE8C;
+    --nord-16: #B48EAD;
+}
+
+/* Dark Theme (Default) */
+[data-theme="dark"] {
+    --background: var(--nord-4);
+    --foreground: var(--nord-0);
+    --primary: var(--nord-9);
+    --secondary: var(--nord-8);
+    --muted: var(--nord-7);
+    --border: var(--nord-6);
+    --accent: var(--nord-12);
+    --card-background: var(--nord-5);
+    --card-foreground: var(--nord-0);
+}
+
+/* Light Theme */
+[data-theme="light"] {
+    --background: var(--nord-0);
+    --foreground: var(--nord-4);
+    --primary: var(--nord-11);
+    --secondary: var(--nord-10);
+    --muted: var(--nord-7);
+    --border: var(--nord-2);
+    --accent: var(--nord-13);
+    --card-background: var(--nord-1);
+    --card-foreground: var(--nord-4);
+}
+
+/* Base Styles */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    transition: all 0.3s ease;
+}
+
+.app-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: var(--card-background);
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    padding: 30px;
+    transition: all 0.3s ease;
+}
+
+/* Header Styles */
+.header {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.title {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+}
+
+.subtitle {
+    font-size: 1.1rem;
+    color: var(--muted);
+    opacity: 0.8;
+}
+
+/* Controls Styles */
+.controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.control-label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--foreground);
+}
+
+/* Button Styles */
+.theme-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: var(--primary);
+    color: var(--card-background);
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1.2rem;
+}
+
+.theme-toggle:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.font-controls {
+    position: absolute;
+    top: 80px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.font-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: var(--card-background);
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.font-btn:hover {
+    transform: scale(1.1);
+}
+
+
+/* Enhanced Flashcard Styles - Dual Layer Opacity System */
+.flashcard-container {
+    margin: 40px 0;
+    height: 1000px;
+    position: relative;
+}
+
+.flashcard {
+    background: var(--card-background);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    padding: 60px;
+    height: 100%;
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    /* Remove all 3D transforms - using opacity crossfade instead */
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.flashcard:hover {
+    /* Subtle lift effect instead of 3D rotation */
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+/* Fixed Dual Layer System - Absolutely Positioned */
+.flashcard-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    border-radius: 15px;
+    background: var(--card-background);
+    /* Improved opacity transition for smooth crossfade */
+    transition: opacity 0.4s ease-in-out;
+}
+
+/* Layer Z-index and initial opacity states - FIXED */
+.flashcard-front-layer {
+    z-index: 2;
+    opacity: 1;
+}
+
+.flashcard-back-layer {
+    z-index: 1;
+    opacity: 0;
+    /* Removed pointer-events: none to fix interaction issues */
+}
+
+/* Crossfade animation states - FIXED */
+.flashcard.showing-back .flashcard-front-layer {
+    opacity: 0;
+    /* Removed pointer-events: none */
+}
+
+.flashcard.showing-back .flashcard-back-layer {
+    opacity: 1;
+    /* Removed pointer-events: auto */
+}
+
+/* Flashcard content */
+.flashcard-content {
+    text-align: center;
+    font-size: var(--font-size, 1.8rem);
+    font-weight: 600;
+    color: var(--card-foreground);
+    transition: all 0.3s ease;
+    opacity: 1;
+}
+
+/* Simple dissolve/fade classes used when swapping content */
+.flashcard-content.fade-out {
+    opacity: 0;
+    transition: opacity 0.25s ease-in-out;
+}
+
+.flashcard-content.fade-in {
+    opacity: 1;
+    transition: opacity 0.25s ease-in-out;
+}
+
+.mode-indicator {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: var(--primary);
+    color: var(--card-background);
+    padding: 8px 15px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    z-index: 10;
+}
+
+/* Image Styles */
+.images-container {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    width: 100%;
+    max-width: 850px;
+    margin: 30px auto 20px;
+}
+
+.image-wrapper {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 18px;
+    overflow: hidden;
+    background: var(--background);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    border: 1px solid var(--border);
+    max-width: 100%;
+}
+
+.image-wrapper:hover {
+    transform: scale(1.05);
+}
+
+.vocabulary-image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: opacity 0.3s ease;
+}
+
+.image-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: var(--muted);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--card-foreground);
+    font-size: 0.9rem;
+}
+
+.loading-placeholder {
+    text-align: center;
+    color: var(--muted);
+    font-style: italic;
+}
+
+.error-message {
+    text-align: center;
+    color: var(--accent);
+    background: rgba(191, 97, 106, 0.1);
+    padding: 20px;
+    border-radius: 10px;
+    border-left: 4px solid var(--accent);
+}
+
+/* Word Info Styles */
+.word-info {
+    margin-top: 20px;
+    text-align: left;
+    width: 100%;
+    max-width: 600px;
+}
+
+.word-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+}
+
+.spanish-word {
+    font-size: calc(var(--font-size, 1.8rem) * 1.2);
+    color: var(--primary);
+    font-weight: 700;
+}
+
+.english-meaning {
+    font-size: calc(var(--font-size, 1.8rem) * 1.1);
+    color: var(--secondary);
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.audio-btn {
+    background: var(--primary);
+    color: var(--card-background);
+    border: none;
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.audio-btn:hover {
+    transform: scale(1.1);
+}
+
+.word-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    font-size: 0.9rem;
+}
+
+.detail-item {
+    padding: 8px 12px;
+    background: var(--background);
+    border-radius: 6px;
+    border: 1px solid var(--border);
+}
+
+.detail-label {
+    font-weight: 600;
+    color: var(--primary);
+}
+
+.examples {
+    margin-top: 15px;
+    padding: 15px;
+    background: var(--background);
+    border-radius: 10px;
+    border-left: 4px solid var(--primary);
+}
+
+.example-item {
+    margin-bottom: 10px;
+    font-style: italic;
+    line-height: 1.4;
+}
+
+/* Progress Dashboard */
+.progress-dashboard {
+    background: var(--card-background);
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 30px;
+    border: 1px solid var(--border);
+}
+
+.progress-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 20px;
+    margin-bottom: 20px;
+}
+
+.stat {
+    text-align: center;
+    padding: 15px;
+    background: var(--background);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.stat-number {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: var(--muted);
+    opacity: 0.8;
+}
+
+.progress-bar-container {
+    background: var(--background);
+    border-radius: 10px;
+    padding: 15px;
+    margin: 15px 0;
+    border: 1px solid var(--border);
+}
+
+.progress-bar {
+    height: 8px;
+    background: var(--primary);
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.progress-bar-initial {
+    width: 0%;
+}
+
+.export-controls {
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+/* Rating Controls */
+.rating-controls {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.rating-btn {
+    padding: 15px 25px;
+    border: none;
+    border-radius: 10px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+.rating-btn.difficult {
+    background: var(--accent);
+}
+
+.rating-btn.easy {
+    background: var(--secondary);
+}
+
+.rating-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* Instructions */
+.instructions {
+    background: var(--background);
+    border-left: 4px solid var(--primary);
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    color: var(--muted);
+}
+
+/* Image error and placeholder styles */
+.image-error {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: var(--accent);
+    font-size: 0.8rem;
+    text-align: center;
+    display: none;
+}
+
+.image-error.show {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Accessibility helpers */
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .app-container {
+        padding: 20px;
+    }
+    
+    .title {
+        font-size: 2rem;
+    }
+    
+    .controls {
+        grid-template-columns: 1fr;
+    }
+    
+    .images-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .flashcard-container {
+        height: 450px;
+    }
+    
+    .font-controls {
+        position: static;
+        flex-direction: row;
+        justify-content: center;
+        margin-top: 10px;
+    }
+    
+    .theme-toggle {
+        position: static;
+        margin: 0 auto 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .images-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .word-details {
+        grid-template-columns: 1fr;
+    }
+    
+    .flashcard-container {
+        height: 400px;
+    }
+}
+
+/* Focus styles for accessibility */
+.flashcard:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+/* Hide scrollbar for webkit browsers */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--background);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--muted);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--primary);
+}
+
+/* Utility Classes for Inline Styles */
+.hidden {
+    display: none;
+}
+
+.flex-between {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+.text-center-mt {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.preferences-panel {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    background: var(--background);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+}
+
+.preferences-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 15px;
+}
+
+.muted-italic-text {
+    margin-top: 15px;
+    font-style: italic;
+    color: var(--muted);
+}
+
+.close-button-spacing {
+    margin-top: 15px;
+}
+
+.persistence-status {
+    font-size: 0.9rem;
+    margin-top: 10px;
+    opacity: 0.8;
+}
